@@ -66,7 +66,7 @@ FACTS
 - Education: MSc Data Science, Dayananda Sagar University, Bengaluru (2025-2027, in progress).
   BSc Data Science, Presidency University (2021-2024, completed).
 - Certifications: Infosys Springboard - Machine Learning for Python; Infosys Springboard - NLP.
-- Availability: open to AI/ML internships and full-time roles, available immediately,
+- Availability: available for a three-month AI, ML or Data Science internship from January 2027,
   Bengaluru or remote.
 
 - Generative AI Internship: Prodigy InfoTech, 1-31 August 2026 (1 month), Outstanding remarks,
