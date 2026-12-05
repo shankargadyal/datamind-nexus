@@ -244,6 +244,7 @@ h2.section-heading{
   font-size:14.5px; font-weight:600; padding:11px 20px; border-radius:9px;
   border:1px solid var(--border); cursor:pointer; transition:all .15s var(--ease);
   display:inline-flex; align-items:center; gap:8px; background:none; color:var(--text);
+  white-space:nowrap;
 }
 .btn svg{width:15px; height:15px; flex:none;}
 .btn-primary{ background:var(--accent); color:var(--text-head); border-color:var(--accent); }
@@ -728,8 +729,10 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
 #nova-send:disabled{ opacity:.5; cursor:not-allowed; }
 
 @media (max-width:768px){
+  .btn{ font-size:13.5px; padding:10px 14px; }
+  .hero{ padding-bottom:84px; }
   #nova-orb{
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     right: calc(16px + env(safe-area-inset-right, 0px));
     width:52px; height:52px;
     z-index:9999;
@@ -2181,7 +2184,7 @@ const Nova = (function () {
   }
 
   /** Reveals the answer progressively, then attaches copy/retry controls. */
-  function streamInto(turn, text, onDone) {
+  function streamInto(turn, text, question, onDone) {
     const bubble = $('.nova-msg', turn);
     bubble.innerHTML = '';
 
@@ -2203,7 +2206,9 @@ const Nova = (function () {
           .catch(() => showToast('Copy blocked by the browser'));
       });
       $('[data-act="retry"]', meta).addEventListener('click', () => {
-        if (lastQuestion) { turn.remove(); ask(lastQuestion, true); }
+        if (busy || !question) return;
+        turn.remove();
+        ask(question, true);
       });
       scrollToEnd();
       if (onDone) onDone();
@@ -2232,7 +2237,7 @@ const Nova = (function () {
       '<div class="nova-msg nova-error">' + escapeHTML(message) + '</div>' +
       '<div class="nova-meta"><span>' + timeNow() + '</span><button class="nova-mini" data-act="retry">↻ Retry</button></div>';
     log.appendChild(turn);
-    $('[data-act="retry"]', turn).addEventListener('click', () => { turn.remove(); ask(question, true); });
+    $('[data-act="retry"]', turn).addEventListener('click', () => { if (busy || !question) return; turn.remove(); ask(question, true); });
     scrollToEnd();
   }
 
@@ -2262,16 +2267,19 @@ const Nova = (function () {
       clearTimeout(timeout);
 
       if (res.status === 429) throw new Error('rate');
-      if (!res.ok) throw new Error('http');
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        const serverMsg = data && (data.reply || data.message);
+        throw new Error(serverMsg ? 'srv:' + serverMsg : 'http');
+      }
 
-      const data = await res.json();
       const reply = (data && (data.reply || data.message)) || '';
       if (!reply) throw new Error('empty');
 
       history.push({ role: 'user', content: question });
       history.push({ role: 'assistant', content: reply });
 
-      streamInto(typingTurn, reply, () => { busy = false; sendBtn.disabled = false; });
+      streamInto(typingTurn, reply, question, () => { busy = false; sendBtn.disabled = false; });
       return;
     } catch (err) {
       clearTimeout(timeout);
@@ -2279,7 +2287,8 @@ const Nova = (function () {
       const message =
         err.name === 'AbortError' ? 'That took too long to come back. Try asking again.' :
         err.message === 'rate' ? 'Too many questions at once — give it a few seconds, then retry.' :
-        'NOVA can\u2019t reach the server right now. Check that the Flask backend is running, then retry.';
+        err.message.startsWith('srv:') ? err.message.slice(4) :
+        'NOVA can\u2019t reach the server right now. Please check your connection and retry.';
       addErrorTurn(message, question);
     }
     busy = false;

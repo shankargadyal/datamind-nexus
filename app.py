@@ -125,6 +125,9 @@ def rate_limited(client_ip: str) -> bool:
     window = _hits[client_ip]
     while window and now - window[0] > RATE_LIMIT_WINDOW_SECONDS:
         window.popleft()
+    if not window and len(_hits) > 1024:
+        for ip in [k for k, dq in _hits.items() if not dq or now - dq[-1] > RATE_LIMIT_WINDOW_SECONDS]:
+            del _hits[ip]
     if len(window) >= RATE_LIMIT_REQUESTS:
         return True
     window.append(now)
@@ -146,6 +149,8 @@ def call_groq(message: str, history: List[Dict[str, str]]) -> str:
     # current message, silently dropping every `history` turn the frontend sent.
     messages: List[Dict[str, str]] = [{"role": "system", "content": NOVA_SYSTEM_PROMPT}]
     for turn in history[-MAX_HISTORY_TURNS:]:
+        if not isinstance(turn, dict):
+            continue
         role = "user" if turn.get("role") == "user" else "assistant"
         text = str(turn.get("content", ""))[:MAX_MESSAGE_CHARS]
         if text:
