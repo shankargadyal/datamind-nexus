@@ -911,19 +911,20 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
   <!-- DataMind AI -->
   <article class="project" id="p-datamind">
     <div class="project-head">
-      <div><h3 class="project-title">DataMind AI</h3><div class="project-tag">Autonomous multi-agent analytics platform</div></div>
+      <div><h3 class="project-title">DataMind AI</h3><div class="project-tag">Multi-Agent AI Analytics &amp; Automated Machine Learning Platform</div></div>
       <div class="project-motif" data-motif="datamind" aria-hidden="true"></div>
       <div class="project-status personal">Personal Project</div>
     </div>
     <div class="project-layout">
       <div class="gallery" data-gallery="datamind" aria-label="DataMind AI screenshots"></div>
       <div class="project-copy">
-        <div class="project-row"><b>Problem —</b> most small businesses need data analysis but can't afford a data science team.</div>
-        <div class="project-row"><b>Solution —</b> a pipeline of specialized AI agents — Detective → Analyst → ML Engineer → Guardrails → Reporter — that investigates a dataset, builds models, and writes a full report autonomously.</div>
-        <div class="project-row project-challenge"><b>Challenge —</b> audited the build against a 6-part framework for genuine agentic systems (RAG, Multi-Agent, Guardrails/Eval, LLMOps, Human-in-the-Loop, MCP/A2A) and found real gaps in four of them.</div>
-        <div class="project-row"><b>Solved —</b> added lightweight TF-IDF retrieval (avoiding a heavy install that would break free-tier hosting), a guardrails agent that checks the model's own confidence claims for consistency, full per-call latency/token logging, and a human-review gate before flagged results unlock.</div>
+        <div class="project-row"><b>Problem —</b> Small businesses and non-technical users often lack the expertise and resources required to perform advanced data analysis and machine learning.</div>
+        <div class="project-row"><b>Solution —</b> Developed an end-to-end analytics platform powered by five specialized AI agents — Detective, Analyst, ML Engineer, Guardrails and Reporter — to automate data profiling, statistical analysis, model training, explainability and report generation.</div>
+        <div class="project-row project-challenge"><b>Challenge —</b> Ensuring reliable AI-generated insights, efficient resource utilization, system transparency and responsible automation.</div>
+        <div class="project-row"><b>Solved —</b> Implemented lightweight TF-IDF-based retrieval, automated guardrails to validate AI-generated claims against actual data quality metrics, latency and token monitoring, and a human-in-the-loop review mechanism for flagged results.</div>
+        <div class="project-row"><b>Result —</b> Built a publicly deployed, no-code analytics platform that transforms raw datasets into actionable insights, explainable ML predictions and downloadable reports.</div>
 
-        <div class="stack-row"><span>Flask</span><span>Groq LLaMA 3.3 70B</span><span>Scikit-Learn</span><span>SHAP</span><span>React</span></div>
+        <div class="stack-row"><span>Python</span><span>Flask</span><span>React</span><span>Scikit-learn</span><span>SHAP</span><span>LLMs</span><span>RAG</span><span>Multi-Agent AI</span><span>REST APIs</span><span>Google Cloud Run</span></div>
         <div class="project-links">
           <button class="details-btn" data-project="datamind">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1524,7 +1525,7 @@ function archCreditIQ() {
 const PROJECTS = {
   datamind: {
     name: 'DataMind AI',
-    tagline: 'Autonomous multi-agent analytics platform',
+    tagline: 'Multi-Agent AI Analytics & Automated Machine Learning Platform',
     shots: [
       { src: 'images/datamind-1.png', caption: 'Agent pipeline running end-to-end on an uploaded dataset' },
       { src: 'images/datamind-2.png', caption: 'Guardrails agent cross-checking the model’s confidence claims' },
@@ -1544,7 +1545,7 @@ const PROJECTS = {
       'Guardrails agent compares the LLM’s own confidence and risk claims against measured quality metrics and flags contradictions.',
       'Human review gate holds flagged results until a person approves them; per-call latency, token and cost logging gives an LLMOps trail.'
     ],
-    stack: ['Python', 'Flask', 'Groq LLaMA 3.3 70B', 'Scikit-Learn', 'SHAP', 'React', 'TF-IDF retrieval'],
+    stack: ['Python', 'Flask', 'React', 'Scikit-learn', 'SHAP', 'LLMs', 'RAG', 'Multi-Agent AI', 'REST APIs', 'Google Cloud Run'],
     metrics: [
       { v: '5', k: 'Agents' }, { v: '6/6', k: 'Agentic categories' },
       { v: '0', k: 'Manual steps' }, { v: 'Live', k: 'Cloud Run' }
