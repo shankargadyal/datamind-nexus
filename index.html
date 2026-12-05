@@ -967,19 +967,20 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
   <!-- CustomerIQ -->
   <article class="project" id="p-customeriq">
     <div class="project-head">
-      <div><h3 class="project-title">CustomerIQ</h3><div class="project-tag">Customer intelligence: churn, segmentation, CLV</div></div>
+      <div><h3 class="project-title">CustomerIQ</h3><div class="project-tag">Customer Segmentation, Churn Prediction &amp; Revenue Intelligence Platform</div></div>
       <div class="project-motif" data-motif="customeriq" aria-hidden="true"></div>
       <div class="project-status">Live</div>
     </div>
     <div class="project-layout">
       <div class="gallery" data-gallery="customeriq" aria-label="CustomerIQ screenshots"></div>
       <div class="project-copy">
-        <div class="project-row"><b>Problem —</b> businesses need to know which customers will leave before they do, and why.</div>
-        <div class="project-row project-challenge"><b>Challenge —</b> the first churn model returned 100% accuracy — not a result, a red flag.</div>
-        <div class="project-row"><b>Solved —</b> traced it to data leakage from features correlated with the target, rebuilt the pipeline with proper train/test splits and cross-validation, then benchmarked six models.</div>
-        <div class="project-row"><b>Result —</b> Random Forest, 82.26% test accuracy, verified honestly — plus RFM segmentation and CLV estimation.</div>
+        <div class="project-row"><b>Problem —</b> Businesses need to identify customers at risk of leaving, understand churn patterns and make informed customer retention decisions.</div>
+        <div class="project-row"><b>Solution —</b> Developed an end-to-end customer intelligence platform integrating churn prediction, RFM-based customer segmentation and Customer Lifetime Value (CLV) estimation through an interactive analytics dashboard.</div>
+        <div class="project-row project-challenge"><b>Challenge —</b> The initial churn model achieved an unrealistic 100% accuracy, indicating potential data leakage and unreliable model evaluation.</div>
+        <div class="project-row"><b>Solved —</b> Identified target-related feature leakage, rebuilt the machine learning pipeline using proper train/test splitting and cross-validation, and benchmarked six classification models.</div>
+        <div class="project-row"><b>Result —</b> Random Forest achieved 82.26% test accuracy, alongside actionable customer segmentation and CLV insights.</div>
 
-        <div class="stack-row"><span>Random Forest</span><span>XGBoost</span><span>Flask</span><span>Chart.js</span></div>
+        <div class="stack-row"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Random Forest</span><span>XGBoost</span><span>Flask</span><span>Chart.js</span></div>
         <div class="project-links">
           <button class="details-btn" data-project="customeriq">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1587,7 +1588,7 @@ const PROJECTS = {
 
   customeriq: {
     name: 'CustomerIQ',
-    tagline: 'Churn prediction, segmentation & revenue intelligence',
+    tagline: 'Customer Segmentation, Churn Prediction & Revenue Intelligence Platform',
     shots: [
       { src: 'images/customeriq-1.png', caption: 'Churn risk dashboard with per-customer scores' },
       { src: 'images/customeriq-2.png', caption: 'RFM segments plotted against revenue contribution' },
@@ -1607,7 +1608,7 @@ const PROJECTS = {
       'Benchmarked six algorithms — Random Forest, XGBoost, Logistic Regression, Gradient Boosting, Decision Tree, KNN.',
       'Final Random Forest model: 82.26% verified test accuracy, with RFM segments and CLV in the same dashboard.'
     ],
-    stack: ['Python', 'Random Forest', 'XGBoost', 'Scikit-Learn', 'Flask', 'Chart.js'],
+    stack: ['Python', 'Pandas', 'Scikit-learn', 'Random Forest', 'XGBoost', 'Flask', 'Chart.js'],
     metrics: [
       { v: '82.26%', k: 'Test accuracy' }, { v: '6', k: 'Models benchmarked' },
       { v: 'RFM', k: 'Segmentation' }, { v: 'CLV', k: 'Revenue model' }
