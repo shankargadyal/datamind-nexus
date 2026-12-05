@@ -939,19 +939,19 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
   <!-- FinSight AI -->
   <article class="project" id="p-finsight">
     <div class="project-head">
-      <div><h3 class="project-title">FinSight AI</h3><div class="project-tag">Stock market forecasting platform — MSc capstone</div></div>
+      <div><h3 class="project-title">FinSight AI</h3><div class="project-tag">AI-Powered Stock Forecasting &amp; Financial Intelligence Platform — MSc Capstone</div></div>
       <div class="project-motif" data-motif="finsight" aria-hidden="true"></div>
       <div class="project-status">Live</div>
     </div>
     <div class="project-layout">
       <div class="gallery" data-gallery="finsight" aria-label="FinSight AI screenshots"></div>
       <div class="project-copy">
-        <div class="project-row"><b>Problem —</b> retail investors get black-box price predictions with no reasoning behind them.</div>
-        <div class="project-row"><b>Solution —</b> combines Linear Regression, ARIMA, LSTM and VADER sentiment analysis, with a risk analyzer, a prediction-confidence meter, and a RAG-powered financial assistant.</div>
-        <div class="project-row project-challenge"><b>Challenge —</b> a senior-level code audit surfaced real production risk: a live database committed to a public repo and debug mode hardcoded on.</div>
-        <div class="project-row"><b>Solved —</b> removed the exposed database, disabled debug mode, corrected the documentation, then shipped a v3 rebuild with the RAG assistant. Deployed on Google Cloud Run (asia-south1).</div>
+        <div class="project-row"><b>Problem —</b> Retail investors often lack accessible forecasting tools that explain market predictions, sentiment and associated financial risks.</div>
+        <div class="project-row"><b>Solution —</b> Developed an end-to-end AI platform combining Linear Regression, ARIMA, LSTM and VADER sentiment analysis, featuring stock price forecasting, risk analytics, prediction-confidence estimation and a RAG-powered financial assistant.</div>
+        <div class="project-row project-challenge"><b>Challenge —</b> Ensuring application security, model reliability and seamless cloud deployment while integrating multiple forecasting models and Generative AI capabilities.</div>
+        <div class="project-row"><b>Solved —</b> Conducted a code and security audit, resolved database exposure and debug configuration issues, enhanced the application with a RAG-powered assistant, and deployed it on Google Cloud Run.</div>
 
-        <div class="stack-row"><span>Flask</span><span>LSTM</span><span>ARIMA</span><span>VADER</span><span>RAG</span></div>
+        <div class="stack-row"><span>Python</span><span>Flask</span><span>Scikit-learn</span><span>TensorFlow</span><span>LSTM</span><span>ARIMA</span><span>VADER</span><span>RAG</span><span>Google Cloud Run</span></div>
         <div class="project-links">
           <button class="details-btn" data-project="finsight">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1555,7 +1555,7 @@ const PROJECTS = {
 
   finsight: {
     name: 'FinSight AI',
-    tagline: 'Stock forecasting & financial intelligence — MSc capstone',
+    tagline: 'AI-Powered Stock Forecasting & Financial Intelligence Platform — MSc Capstone',
     shots: [
       { src: 'images/finsight-1.png', caption: 'Multi-model forecast with confidence band' },
       { src: 'images/finsight-2.png', caption: 'Sentiment overlay from VADER on live headlines' },
@@ -1575,7 +1575,7 @@ const PROJECTS = {
       'Shipped a v3 rebuild adding the RAG financial assistant and a redesigned frontend.',
       'Deployed live on Google Cloud Run (asia-south1) with configuration held in environment variables.'
     ],
-    stack: ['Python', 'Flask', 'LSTM', 'ARIMA', 'VADER', 'RAG', 'Google Cloud Run'],
+    stack: ['Python', 'Flask', 'Scikit-learn', 'TensorFlow', 'LSTM', 'ARIMA', 'VADER', 'RAG', 'Google Cloud Run'],
     metrics: [
       { v: '4', k: 'Signal models' }, { v: 'v3', k: 'Rebuild shipped' },
       { v: '2', k: 'Security issues fixed' }, { v: 'Live', k: 'Cloud Run' }
