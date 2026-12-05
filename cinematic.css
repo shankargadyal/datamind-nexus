@@ -483,23 +483,6 @@ html.intro-playing { overflow: hidden; }
   letter-spacing: -.055em;
   text-shadow: .025em .035em #757575, .05em .072em #383838;
 }
-.intro-skip {
-  position: absolute;
-  z-index: 2;
-  top: max(24px, env(safe-area-inset-top));
-  right: max(24px, env(safe-area-inset-right));
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 15px;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid #686868;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.intro-skip span { color: var(--text-head); }
 
 @keyframes monogram-flight {
   0% { opacity: 0; transform: translate3d(calc(50vw - 52px), calc(43vh - 44px), -360px) rotateY(-110deg) rotateX(38deg); }
