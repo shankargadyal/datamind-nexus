@@ -244,6 +244,7 @@ h2.section-heading{
   font-size:14.5px; font-weight:600; padding:11px 20px; border-radius:9px;
   border:1px solid var(--border); cursor:pointer; transition:all .15s var(--ease);
   display:inline-flex; align-items:center; gap:8px; background:none; color:var(--text);
+  white-space:nowrap;
 }
 .btn svg{width:15px; height:15px; flex:none;}
 .btn-primary{ background:var(--accent); color:var(--text-head); border-color:var(--accent); }
@@ -728,8 +729,10 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
 #nova-send:disabled{ opacity:.5; cursor:not-allowed; }
 
 @media (max-width:768px){
+  .btn{ font-size:13.5px; padding:10px 14px; }
+  .hero{ padding-bottom:84px; }
   #nova-orb{
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     right: calc(16px + env(safe-area-inset-right, 0px));
     width:52px; height:52px;
     z-index:9999;
@@ -808,7 +811,6 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
       <div class="intro-brand">DataMind Nexus</div>
     </div>
   </div>
-  <button type="button" class="intro-skip" autofocus>Skip intro <span aria-hidden="true">↗</span></button>
 </dialog>
 <div id="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -861,14 +863,15 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
     <div class="hero-copy">
       <h1 class="headline" tabindex="-1"><span>Shankar</span> <span class="name-surname">Gadyal</span></h1>
       <!-- Engineering Intelligence. -->
-      <p class="hero-tagline">AI that shows its work.</p>
-      <p class="hero-role">AI Engineer <span aria-hidden="true">/</span> Machine Learning Developer</p>
-      <p class="subhead">I’m an MSc Data Science student at Dayananda Sagar University, Bengaluru. I build AI applications that turn data into useful, explainable decisions — from a multi-agent analytics copilot to credit risk and forecasting tools.</p>
-      <p class="subhead">I enjoy finding where a model goes wrong and improving how it’s evaluated. I’m looking for an AI/ML engineering internship where I can contribute to real products and learn from an experienced team.</p>
+      <p class="hero-tagline">Beyond models. Building intelligent systems</p>
+      <p class="hero-role">AI Engineer · Machine Learning Developer</p>
+      <p class="subhead">I’m an MSc Data Science student at Dayananda Sagar University, Bengaluru. I build end-to-end AI applications that turn complex data into useful, explainable decisions.</p>
+      <p class="subhead">I’ve independently developed and deployed four AI/ML applications, with hands-on experience in multi-agent systems, Generative AI, machine learning, RAG and cloud deployment.</p>
+      <p class="subhead">I enjoy understanding why models fail, solving engineering challenges and building reliable AI solutions.</p>
+      <p class="subhead">I’m seeking an AI/ML engineering internship where I can contribute to real-world products and grow alongside experienced engineers.</p>
 
       <div class="avail-row">
-        <span class="avail-badge green">Former Generative AI Intern · Prodigy InfoTech</span>
-        <span class="avail-badge violet">Seeking AI/ML internships</span>
+        <span class="avail-badge green">Available for internships from January 2027.</span>
       </div>
 
       <div class="hero-actions">
@@ -909,19 +912,20 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
   <!-- DataMind AI -->
   <article class="project" id="p-datamind">
     <div class="project-head">
-      <div><h3 class="project-title">DataMind AI</h3><div class="project-tag">Autonomous multi-agent analytics platform</div></div>
+      <div><h3 class="project-title">DataMind AI</h3><div class="project-tag">Multi-Agent AI Analytics &amp; Automated Machine Learning Platform</div></div>
       <div class="project-motif" data-motif="datamind" aria-hidden="true"></div>
       <div class="project-status personal">Personal Project</div>
     </div>
     <div class="project-layout">
       <div class="gallery" data-gallery="datamind" aria-label="DataMind AI screenshots"></div>
       <div class="project-copy">
-        <div class="project-row"><b>Problem —</b> most small businesses need data analysis but can't afford a data science team.</div>
-        <div class="project-row"><b>Solution —</b> a pipeline of specialized AI agents — Detective → Analyst → ML Engineer → Guardrails → Reporter — that investigates a dataset, builds models, and writes a full report autonomously.</div>
-        <div class="project-row project-challenge"><b>Challenge —</b> audited the build against a 6-part framework for genuine agentic systems (RAG, Multi-Agent, Guardrails/Eval, LLMOps, Human-in-the-Loop, MCP/A2A) and found real gaps in four of them.</div>
-        <div class="project-row"><b>Solved —</b> added lightweight TF-IDF retrieval (avoiding a heavy install that would break free-tier hosting), a guardrails agent that checks the model's own confidence claims for consistency, full per-call latency/token logging, and a human-review gate before flagged results unlock.</div>
+        <div class="project-row"><b>Problem —</b> Small businesses and non-technical users often lack the expertise and resources required to perform advanced data analysis and machine learning.</div>
+        <div class="project-row"><b>Solution —</b> Developed an end-to-end analytics platform powered by five specialized AI agents — Detective, Analyst, ML Engineer, Guardrails and Reporter — to automate data profiling, statistical analysis, model training, explainability and report generation.</div>
+        <div class="project-row project-challenge"><b>Challenge —</b> Ensuring reliable AI-generated insights, efficient resource utilization, system transparency and responsible automation.</div>
+        <div class="project-row"><b>Solved —</b> Implemented lightweight TF-IDF-based retrieval, automated guardrails to validate AI-generated claims against actual data quality metrics, latency and token monitoring, and a human-in-the-loop review mechanism for flagged results.</div>
+        <div class="project-row"><b>Result —</b> Built a publicly deployed, no-code analytics platform that transforms raw datasets into actionable insights, explainable ML predictions and downloadable reports.</div>
 
-        <div class="stack-row"><span>Flask</span><span>Groq LLaMA 3.3 70B</span><span>Scikit-Learn</span><span>SHAP</span><span>React</span></div>
+        <div class="stack-row"><span>Python</span><span>Flask</span><span>React</span><span>Scikit-learn</span><span>SHAP</span><span>LLMs</span><span>RAG</span><span>Multi-Agent AI</span><span>REST APIs</span><span>Google Cloud Run</span></div>
         <div class="project-links">
           <button class="details-btn" data-project="datamind">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -937,19 +941,19 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
   <!-- FinSight AI -->
   <article class="project" id="p-finsight">
     <div class="project-head">
-      <div><h3 class="project-title">FinSight AI</h3><div class="project-tag">Stock market forecasting platform — MSc capstone</div></div>
+      <div><h3 class="project-title">FinSight AI</h3><div class="project-tag">AI-Powered Stock Forecasting &amp; Financial Intelligence Platform — MSc Capstone</div></div>
       <div class="project-motif" data-motif="finsight" aria-hidden="true"></div>
       <div class="project-status">Live</div>
     </div>
     <div class="project-layout">
       <div class="gallery" data-gallery="finsight" aria-label="FinSight AI screenshots"></div>
       <div class="project-copy">
-        <div class="project-row"><b>Problem —</b> retail investors get black-box price predictions with no reasoning behind them.</div>
-        <div class="project-row"><b>Solution —</b> combines Linear Regression, ARIMA, LSTM and VADER sentiment analysis, with a risk analyzer, a prediction-confidence meter, and a RAG-powered financial assistant.</div>
-        <div class="project-row project-challenge"><b>Challenge —</b> a senior-level code audit surfaced real production risk: a live database committed to a public repo and debug mode hardcoded on.</div>
-        <div class="project-row"><b>Solved —</b> removed the exposed database, disabled debug mode, corrected the documentation, then shipped a v3 rebuild with the RAG assistant. Deployed on Google Cloud Run (asia-south1).</div>
+        <div class="project-row"><b>Problem —</b> Retail investors often lack accessible forecasting tools that explain market predictions, sentiment and associated financial risks.</div>
+        <div class="project-row"><b>Solution —</b> Developed an end-to-end AI platform combining Linear Regression, ARIMA, LSTM and VADER sentiment analysis, featuring stock price forecasting, risk analytics, prediction-confidence estimation and a RAG-powered financial assistant.</div>
+        <div class="project-row project-challenge"><b>Challenge —</b> Ensuring application security, model reliability and seamless cloud deployment while integrating multiple forecasting models and Generative AI capabilities.</div>
+        <div class="project-row"><b>Solved —</b> Conducted a code and security audit, resolved database exposure and debug configuration issues, enhanced the application with a RAG-powered assistant, and deployed it on Google Cloud Run.</div>
 
-        <div class="stack-row"><span>Flask</span><span>LSTM</span><span>ARIMA</span><span>VADER</span><span>RAG</span></div>
+        <div class="stack-row"><span>Python</span><span>Flask</span><span>Scikit-learn</span><span>TensorFlow</span><span>LSTM</span><span>ARIMA</span><span>VADER</span><span>RAG</span><span>Google Cloud Run</span></div>
         <div class="project-links">
           <button class="details-btn" data-project="finsight">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -965,19 +969,20 @@ footer{ border-top:1px solid var(--border); margin-top:40px; background:rgba(18,
   <!-- CustomerIQ -->
   <article class="project" id="p-customeriq">
     <div class="project-head">
-      <div><h3 class="project-title">CustomerIQ</h3><div class="project-tag">Customer intelligence: churn, segmentation, CLV</div></div>
+      <div><h3 class="project-title">CustomerIQ</h3><div class="project-tag">Customer Segmentation, Churn Prediction &amp; Revenue Intelligence Platform</div></div>
       <div class="project-motif" data-motif="customeriq" aria-hidden="true"></div>
       <div class="project-status">Live</div>
     </div>
     <div class="project-layout">
       <div class="gallery" data-gallery="customeriq" aria-label="CustomerIQ screenshots"></div>
       <div class="project-copy">
-        <div class="project-row"><b>Problem —</b> businesses need to know which customers will leave before they do, and why.</div>
-        <div class="project-row project-challenge"><b>Challenge —</b> the first churn model returned 100% accuracy — not a result, a red flag.</div>
-        <div class="project-row"><b>Solved —</b> traced it to data leakage from features correlated with the target, rebuilt the pipeline with proper train/test splits and cross-validation, then benchmarked six models.</div>
-        <div class="project-row"><b>Result —</b> Random Forest, 82.26% test accuracy, verified honestly — plus RFM segmentation and CLV estimation.</div>
+        <div class="project-row"><b>Problem —</b> Businesses need to identify customers at risk of leaving, understand churn patterns and make informed customer retention decisions.</div>
+        <div class="project-row"><b>Solution —</b> Developed an end-to-end customer intelligence platform integrating churn prediction, RFM-based customer segmentation and Customer Lifetime Value (CLV) estimation through an interactive analytics dashboard.</div>
+        <div class="project-row project-challenge"><b>Challenge —</b> The initial churn model achieved an unrealistic 100% accuracy, indicating potential data leakage and unreliable model evaluation.</div>
+        <div class="project-row"><b>Solved —</b> Identified target-related feature leakage, rebuilt the machine learning pipeline using proper train/test splitting and cross-validation, and benchmarked six classification models.</div>
+        <div class="project-row"><b>Result —</b> Random Forest achieved 82.26% test accuracy, alongside actionable customer segmentation and CLV insights.</div>
 
-        <div class="stack-row"><span>Random Forest</span><span>XGBoost</span><span>Flask</span><span>Chart.js</span></div>
+        <div class="stack-row"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Random Forest</span><span>XGBoost</span><span>Flask</span><span>Chart.js</span></div>
         <div class="project-links">
           <button class="details-btn" data-project="customeriq">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1521,7 +1526,7 @@ function archCreditIQ() {
 const PROJECTS = {
   datamind: {
     name: 'DataMind AI',
-    tagline: 'Autonomous multi-agent analytics platform',
+    tagline: 'Multi-Agent AI Analytics & Automated Machine Learning Platform',
     shots: [
       { src: 'images/datamind-1.png', caption: 'Agent pipeline running end-to-end on an uploaded dataset' },
       { src: 'images/datamind-2.png', caption: 'Guardrails agent cross-checking the model’s confidence claims' },
@@ -1541,7 +1546,7 @@ const PROJECTS = {
       'Guardrails agent compares the LLM’s own confidence and risk claims against measured quality metrics and flags contradictions.',
       'Human review gate holds flagged results until a person approves them; per-call latency, token and cost logging gives an LLMOps trail.'
     ],
-    stack: ['Python', 'Flask', 'Groq LLaMA 3.3 70B', 'Scikit-Learn', 'SHAP', 'React', 'TF-IDF retrieval'],
+    stack: ['Python', 'Flask', 'React', 'Scikit-learn', 'SHAP', 'LLMs', 'RAG', 'Multi-Agent AI', 'REST APIs', 'Google Cloud Run'],
     metrics: [
       { v: '5', k: 'Agents' }, { v: '6/6', k: 'Agentic categories' },
       { v: '0', k: 'Manual steps' }, { v: 'Live', k: 'Cloud Run' }
@@ -1553,7 +1558,7 @@ const PROJECTS = {
 
   finsight: {
     name: 'FinSight AI',
-    tagline: 'Stock forecasting & financial intelligence — MSc capstone',
+    tagline: 'AI-Powered Stock Forecasting & Financial Intelligence Platform — MSc Capstone',
     shots: [
       { src: 'images/finsight-1.png', caption: 'Multi-model forecast with confidence band' },
       { src: 'images/finsight-2.png', caption: 'Sentiment overlay from VADER on live headlines' },
@@ -1573,7 +1578,7 @@ const PROJECTS = {
       'Shipped a v3 rebuild adding the RAG financial assistant and a redesigned frontend.',
       'Deployed live on Google Cloud Run (asia-south1) with configuration held in environment variables.'
     ],
-    stack: ['Python', 'Flask', 'LSTM', 'ARIMA', 'VADER', 'RAG', 'Google Cloud Run'],
+    stack: ['Python', 'Flask', 'Scikit-learn', 'TensorFlow', 'LSTM', 'ARIMA', 'VADER', 'RAG', 'Google Cloud Run'],
     metrics: [
       { v: '4', k: 'Signal models' }, { v: 'v3', k: 'Rebuild shipped' },
       { v: '2', k: 'Security issues fixed' }, { v: 'Live', k: 'Cloud Run' }
@@ -1585,7 +1590,7 @@ const PROJECTS = {
 
   customeriq: {
     name: 'CustomerIQ',
-    tagline: 'Churn prediction, segmentation & revenue intelligence',
+    tagline: 'Customer Segmentation, Churn Prediction & Revenue Intelligence Platform',
     shots: [
       { src: 'images/customeriq-1.png', caption: 'Churn risk dashboard with per-customer scores' },
       { src: 'images/customeriq-2.png', caption: 'RFM segments plotted against revenue contribution' },
@@ -1605,7 +1610,7 @@ const PROJECTS = {
       'Benchmarked six algorithms — Random Forest, XGBoost, Logistic Regression, Gradient Boosting, Decision Tree, KNN.',
       'Final Random Forest model: 82.26% verified test accuracy, with RFM segments and CLV in the same dashboard.'
     ],
-    stack: ['Python', 'Random Forest', 'XGBoost', 'Scikit-Learn', 'Flask', 'Chart.js'],
+    stack: ['Python', 'Pandas', 'Scikit-learn', 'Random Forest', 'XGBoost', 'Flask', 'Chart.js'],
     metrics: [
       { v: '82.26%', k: 'Test accuracy' }, { v: '6', k: 'Models benchmarked' },
       { v: 'RFM', k: 'Segmentation' }, { v: 'CLV', k: 'Revenue model' }
@@ -2181,7 +2186,7 @@ const Nova = (function () {
   }
 
   /** Reveals the answer progressively, then attaches copy/retry controls. */
-  function streamInto(turn, text, onDone) {
+  function streamInto(turn, text, question, onDone) {
     const bubble = $('.nova-msg', turn);
     bubble.innerHTML = '';
 
@@ -2203,7 +2208,9 @@ const Nova = (function () {
           .catch(() => showToast('Copy blocked by the browser'));
       });
       $('[data-act="retry"]', meta).addEventListener('click', () => {
-        if (lastQuestion) { turn.remove(); ask(lastQuestion, true); }
+        if (busy || !question) return;
+        turn.remove();
+        ask(question, true);
       });
       scrollToEnd();
       if (onDone) onDone();
@@ -2232,7 +2239,7 @@ const Nova = (function () {
       '<div class="nova-msg nova-error">' + escapeHTML(message) + '</div>' +
       '<div class="nova-meta"><span>' + timeNow() + '</span><button class="nova-mini" data-act="retry">↻ Retry</button></div>';
     log.appendChild(turn);
-    $('[data-act="retry"]', turn).addEventListener('click', () => { turn.remove(); ask(question, true); });
+    $('[data-act="retry"]', turn).addEventListener('click', () => { if (busy || !question) return; turn.remove(); ask(question, true); });
     scrollToEnd();
   }
 
@@ -2262,16 +2269,19 @@ const Nova = (function () {
       clearTimeout(timeout);
 
       if (res.status === 429) throw new Error('rate');
-      if (!res.ok) throw new Error('http');
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        const serverMsg = data && (data.reply || data.message);
+        throw new Error(serverMsg ? 'srv:' + serverMsg : 'http');
+      }
 
-      const data = await res.json();
       const reply = (data && (data.reply || data.message)) || '';
       if (!reply) throw new Error('empty');
 
       history.push({ role: 'user', content: question });
       history.push({ role: 'assistant', content: reply });
 
-      streamInto(typingTurn, reply, () => { busy = false; sendBtn.disabled = false; });
+      streamInto(typingTurn, reply, question, () => { busy = false; sendBtn.disabled = false; });
       return;
     } catch (err) {
       clearTimeout(timeout);
@@ -2279,7 +2289,8 @@ const Nova = (function () {
       const message =
         err.name === 'AbortError' ? 'That took too long to come back. Try asking again.' :
         err.message === 'rate' ? 'Too many questions at once — give it a few seconds, then retry.' :
-        'NOVA can\u2019t reach the server right now. Check that the Flask backend is running, then retry.';
+        err.message.startsWith('srv:') ? err.message.slice(4) :
+        'NOVA can\u2019t reach the server right now. Please check your connection and retry.';
       addErrorTurn(message, question);
     }
     busy = false;

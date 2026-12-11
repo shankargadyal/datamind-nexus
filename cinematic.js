@@ -44,7 +44,6 @@
       intro.remove();
       document.querySelector('.hero .headline')?.focus({ preventScroll: true });
     }, { once: true });
-    intro.querySelector('.intro-skip').addEventListener('click', close, { signal });
     intro.addEventListener('animationend', event => {
       if (event.target === intro && event.animationName === 'intro-exit') close();
     }, { signal });
